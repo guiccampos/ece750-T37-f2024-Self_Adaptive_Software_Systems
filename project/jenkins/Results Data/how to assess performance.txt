@@ -1,0 +1,24 @@
+performance/total cost of ownership
+
+What happens when I double the amount of resources? do I reduce the execution time by half?
+
+try to find the sweet spot, there's a point that the performance is not going to increase anymore
+
+think about real applications, such as big projects 
+java projects that are going to build something bigger
+try to run builds that last longer, longer than a couple of minutes
+
+
+
+
+
+See how much it costs for us to run Jenkins on it... after all, there's a cost for us to be renting this environment/worker nodes/virtual machine
+try to make up models or find information on the internet
+
+
+spot instances vs reserved (AWS)
+Spot is where you name your prace and if there's something available they will give it to you
+reserved is what you actually reserve only for yourself
+
+try to build pytorch from scratch
+

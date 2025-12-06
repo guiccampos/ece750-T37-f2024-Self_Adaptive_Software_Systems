@@ -1,0 +1,40 @@
+1000750000@jenkins-84445df87f-lwmlz:/tmp$ ls -l
+total 5900
+-rw-r--r--. 1 1000750000 root 1393083 Nov 23 23:47 agent.jar
+drwxr-xr-x. 2 1000750000 root    4096 Nov 23 23:47 hsperfdata_1000750000
+drwxr-xr-x. 2 root       root    4096 Nov 23 23:15 hsperfdata_root
+drwxr-xr-x. 3 1000750000 root    4096 Nov 23 23:21 jenkins
+drwxr-xr-x. 3 1000750000 root    4096 Nov 23 23:45 jenkins-agent
+drwxr-xr-x. 3 1000750000 root    4096 Nov 23 23:24 jenkins-workspace
+drwxr-xr-x. 2 1000750000 root    4096 Nov 23 23:24 jenkins-workspace@tmp
+drwxr-xr-x. 2 1000750000 root    4096 Nov 23 23:18 jetty-0_0_0_0-8080-war-_-any-13382597689297187786
+-rwxr-xr-x. 1 1000750000 root     475 Nov 23 23:47 start-agent.sh
+-rw-r--r--. 1 1000750000 root 4583921 Nov 23 23:18 winstone10840506445335445985.jar
+1000750000@jenkins-84445df87f-lwmlz:/tmp$ rm start-agent.sh
+1000750000@jenkins-84445df87f-lwmlz:/tmp$ cat <<EOF > /tmp/start-agent.sh
+#!/bin/bash
+cd /tmp
+curl -sO http://jenkins-service-devops-tools.mycluster-ca-tor-2-bx2-4x-04e8c71ff333c8969bc4cbc5a77a70f6-0000.ca-tor.containers.appdomain.cloud/jnlpJars/agent.jar
+java -jar agent.jar \
+  -url http://jenkins-service-devops-tools.mycluster-ca-tor-2-bx2-4x-04e8c71ff333c8969bc4cbc5a77a70f6-0000.ca-tor.containers.appdomain.cloud/ \
+  -secret 756a6eebfbae5f6d3cab21e008a367622ae6c8953bd063880430f00b545c3017  \
+  -name "node-1" \
+  -webSocket \
+  -workDir "/tmp/jenkins"
+EOF
+1000750000@jenkins-84445df87f-lwmlz:/tmp$ chmod +x start-agent.sh
+1000750000@jenkins-84445df87f-lwmlz:/tmp$ sh start-agent.sh
+Nov 23, 2024 11:52:46 PM org.jenkinsci.remoting.engine.WorkDirManager initializeWorkDir
+INFO: Using /tmp/jenkins/remoting as a remoting work directory
+Nov 23, 2024 11:52:46 PM org.jenkinsci.remoting.engine.WorkDirManager setupLogging
+INFO: Both error and output logs will be printed to /tmp/jenkins/remoting
+Nov 23, 2024 11:52:46 PM hudson.remoting.Launcher createEngine
+INFO: Setting up agent: node-1
+Nov 23, 2024 11:52:46 PM hudson.remoting.Engine startEngine
+INFO: Using Remoting version: 3261.v9c670a_4748a_9
+Nov 23, 2024 11:52:46 PM org.jenkinsci.remoting.engine.WorkDirManager initializeWorkDir
+INFO: Using /tmp/jenkins/remoting as a remoting work directory
+Nov 23, 2024 11:52:47 PM hudson.remoting.Launcher$CuiListener status
+INFO: WebSocket connection open
+Nov 23, 2024 11:52:47 PM hudson.remoting.Launcher$CuiListener status
+INFO: Connected
